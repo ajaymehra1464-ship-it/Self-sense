@@ -43,8 +43,8 @@ function rHabitsDash(){
   HABITS_LIST.forEach(x=>{
     const rate=habitWeekRate(x.key),done=todayHabits()[x.key],streak=getStreak(x.key);
     const col=done?'#22C55E':'#7C3AED';
-    const ring=`<svg viewBox="0 0 60 60" width="52" height="52">${svgRing(25,rate,col,'rgba(124,58,237,.12)',5)}<text x="30" y="34" text-anchor="middle" font-size="16">${x.emoji}</text></svg>`;
-    h+=`<div class="habit-circle" data-habit="${x.key}">${ring}<div class="habit-circle-name">${x.name}</div><div class="habit-circle-streak">🔥 ${streak}</div></div>`;
+    const ring=`<svg viewBox="0 0 60 60" width="52" height="52">${svgRing(25,rate,col,'rgba(124,58,237,.12)',5)}<text x="30" y="34" text-anchor="middle" font-size="16">${esc(x.emoji)}</text></svg>`;
+    h+=`<div class="habit-circle" data-habit="${x.key}">${ring}<div class="habit-circle-name">${esc(x.name)}</div><div class="habit-circle-streak">🔥 ${streak}</div></div>`;
   });
   h+=`</div>`;return h;
 }
@@ -114,7 +114,7 @@ function rHabits(){
     const th=todayHabits();
     h+=`<div class="card fade-up d3" style="margin:0 16px;padding:0">`;
     HABITS_LIST.forEach(x=>{
-      h+=`<div class="habit-list-item"><div class="hli-emoji">${x.emoji}</div><div class="hli-info"><div class="hli-name">${x.name}</div><div class="hli-target">${x.target}</div></div><button class="toggle ${th[x.key]?'on':''}" data-habit-toggle="${x.key}"></button></div>`;
+      h+=`<div class="habit-list-item"><div class="hli-emoji">${esc(x.emoji)}</div><div class="hli-info"><div class="hli-name">${esc(x.name)}</div><div class="hli-target">${esc(x.target)}</div></div><button class="toggle ${th[x.key]?'on':''}" data-habit-toggle="${x.key}"></button></div>`;
     });
     h+=`</div>`;
     h+=`<button class="add-habit-btn fade-up d4" id="add-habit-btn-2">+ Add New Habit</button>`;
@@ -122,7 +122,7 @@ function rHabits(){
     h+=`<div class="card fade-up d3" style="margin:0 16px;padding:16px">`;
     HABITS_LIST.forEach(x=>{
       const rate=habitWeekRate(x.key),streak=getStreak(x.key);
-      h+=`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:6px"><span>${x.emoji} ${x.name}</span><span style="color:var(--primary)">${rate}%</span></div><div class="goal-bar" style="margin:0;height:6px"><div class="goal-fill" style="width:${rate}%;background:linear-gradient(90deg,var(--primary),#A78BFA)"></div></div><div style="font-size:.65rem;color:var(--text-muted);margin-top:4px">Current streak: 🔥 ${streak}</div></div>`;
+      h+=`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:6px"><span>${esc(x.emoji)} ${esc(x.name)}</span><span style="color:var(--primary)">${rate}%</span></div><div class="goal-bar" style="margin:0;height:6px"><div class="goal-fill" style="width:${rate}%;background:linear-gradient(90deg,var(--primary),#A78BFA)"></div></div><div style="font-size:.65rem;color:var(--text-muted);margin-top:4px">Current streak: 🔥 ${streak}</div></div>`;
     });
     h+=`</div>`;
   }
