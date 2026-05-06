@@ -1,0 +1,19 @@
+{
+  "appId": "com.pulse.lifeos",
+  "appName": "Pulse",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#7C3AED"
+    },
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 1500,
+      "backgroundColor": "#7C3AED"
+    }
+  }
+}

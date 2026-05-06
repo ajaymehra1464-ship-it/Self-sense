@@ -1,0 +1,6 @@
+node_modules/
+android/app/build/
+.yt-temp/
+*.exe
+.env
+.vscode/

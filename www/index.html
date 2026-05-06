@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#7C3AED">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RAM OS">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Personal Life Operating System — Trading, Habits, Income Tracking">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Pulse — Life OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Splash Screen -->
+<div id="splash" style="position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#7C3AED,#6D28D9);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s">
+  <div style="width:72px;height:72px;border-radius:18px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;font-weight:900;backdrop-filter:blur(8px);box-shadow:0 8px 32px rgba(0,0,0,.2)">P</div>
+  <div style="color:#fff;font-size:1.2rem;font-weight:800;margin-top:14px;letter-spacing:.02em">Pulse</div>
+  <div style="color:rgba(255,255,255,.6);font-size:.75rem;font-weight:500;margin-top:4px">Your Life Operating System</div>
+</div>
+
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="state.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+<script>
+// Service Worker
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+// Splash dismiss
+window.addEventListener('load',()=>{setTimeout(()=>{const s=document.getElementById('splash');if(s){s.style.opacity='0';setTimeout(()=>s.remove(),500)}},1200)});
+</script>
+</body>
+</html>
