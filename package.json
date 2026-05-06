@@ -4,7 +4,7 @@
   "description": "RAM OS — Personal Life Operating System",
   "main": "app.js",
   "scripts": {
-    "build": "if not exist www mkdir www && copy /Y index.html style.css state.js render.js app.js sw.js manifest.json icon-192.png icon-512.png www\\",
+    "build": "if not exist www mkdir www && copy /Y index.html style.css theme.css state.js render.js app.js sw.js manifest.json icon-192.png icon-512.png www\\",
     "sync": "npx cap sync android",
     "open": "npx cap open android",
     "serve": "npx serve .",
